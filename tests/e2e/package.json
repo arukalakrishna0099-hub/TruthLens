@@ -1,0 +1,2 @@
+{ "name": "truthlens-e2e", "private": true, "type": "module",
+  "dependencies": { "@sparticuz/chromium": "*", "puppeteer-core": "*" } }
