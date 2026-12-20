@@ -1,0 +1,105 @@
+{
+  "model_version": "tfidf-passiveaggressive-v1-20261220",
+  "selected_model": "PassiveAggressive(C=1.0)",
+  "algorithm_family": "passive_aggressive",
+  "trained_on": "2026-12-20",
+  "dataset": "fake_or_real_news.csv (6,335 labelled news articles, REAL/FAKE)",
+  "preprocessing": {
+    "raw_rows": 6335,
+    "after_missing_removed": 6335,
+    "after_short_removed": 6234,
+    "after_duplicates_removed": 6203,
+    "class_counts": {
+      "REAL": 3113,
+      "FAKE": 3090
+    }
+  },
+  "split": {
+    "train": 4342,
+    "validation": 930,
+    "test": 931
+  },
+  "tfidf_features": 100000,
+  "validation_comparison": [
+    {
+      "model": "LogisticRegression(C=1)",
+      "family": "logistic_regression",
+      "accuracy": 0.9204,
+      "precision": 0.9112,
+      "recall": 0.9309,
+      "f1_score": 0.9209,
+      "roc_auc": 0.9752
+    },
+    {
+      "model": "LogisticRegression(C=10)",
+      "family": "logistic_regression",
+      "accuracy": 0.9333,
+      "precision": 0.933,
+      "recall": 0.933,
+      "f1_score": 0.933,
+      "roc_auc": 0.9808
+    },
+    {
+      "model": "LogisticRegression(C=30)",
+      "family": "logistic_regression",
+      "accuracy": 0.9333,
+      "precision": 0.9349,
+      "recall": 0.9309,
+      "f1_score": 0.9329,
+      "roc_auc": 0.9814
+    },
+    {
+      "model": "PassiveAggressive(C=0.01)",
+      "family": "passive_aggressive",
+      "accuracy": 0.9323,
+      "precision": 0.9386,
+      "recall": 0.9244,
+      "f1_score": 0.9314,
+      "roc_auc": 0.981
+    },
+    {
+      "model": "PassiveAggressive(C=0.1)",
+      "family": "passive_aggressive",
+      "accuracy": 0.9333,
+      "precision": 0.9349,
+      "recall": 0.9309,
+      "f1_score": 0.9329,
+      "roc_auc": 0.9819
+    },
+    {
+      "model": "PassiveAggressive(C=1.0)",
+      "family": "passive_aggressive",
+      "accuracy": 0.9366,
+      "precision": 0.9391,
+      "recall": 0.933,
+      "f1_score": 0.9361,
+      "roc_auc": 0.9824
+    }
+  ],
+  "test_metrics": {
+    "accuracy": 0.9259,
+    "precision": 0.9229,
+    "recall": 0.9289,
+    "f1_score": 0.9259,
+    "macro_f1": 0.9259,
+    "confusion_matrix": [
+      [
+        431,
+        36
+      ],
+      [
+        33,
+        431
+      ]
+    ],
+    "n_samples": 931,
+    "roc_auc": 0.9795
+  },
+  "training_seconds": 13.2,
+  "limitations": [
+    "Trained on a single English-language, mostly US-politics dataset (c. 2016); it may not generalise to other topics, languages or time periods.",
+    "The model learns writing-style and vocabulary patterns of its training sources, not factual truth. Output is a risk assessment, not a fact-check.",
+    "Test-set scores are likely optimistic compared with real-world news.",
+    "Linear models trained on a few thousand articles tend to be over-confident on unfamiliar text (satire, other topics, very short input); treat very high scores with caution."
+  ]
+}
